@@ -1,0 +1,52 @@
+import logging
+
+from django.conf import settings
+from litellm import completion
+
+from .exceptions import AIServiceError
+
+
+logger = logging.getLogger(__name__)
+
+
+def generate_response(messages, tools=None):
+    """
+    Generate an AI response using the configured provider.
+
+    Supports normal conversations and tool calling.
+    """
+
+    model = f"{settings.AI_PROVIDER}/{settings.AI_MODEL}"
+
+    params = {
+        "model": model,
+        "messages": messages,
+        "timeout": settings.AI_TIMEOUT,
+        "max_tokens": settings.AI_MAX_TOKENS,
+        "temperature": settings.AI_TEMPERATURE,
+    }
+
+    if settings.AI_API_KEY:
+        params["api_key"] = settings.AI_API_KEY
+
+    if settings.AI_API_BASE:
+        params["api_base"] = settings.AI_API_BASE
+
+    if tools:
+        params["tools"] = tools
+        params["tool_choice"] = "auto"
+
+    try:
+        response = completion(**params)
+        return response
+
+    except Exception as exc:
+        logger.error(
+            "AI request failed. Model: %s, Error type: %s",
+            model,
+            type(exc).__name__,
+        )
+
+        raise AIServiceError(
+            "AI service is temporarily unavailable."
+        ) from exc
