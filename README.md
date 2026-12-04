@@ -2,6 +2,10 @@
 
 Django REST API for customer banking data with token authentication.
 
+> Full team reference — setup, architecture, data model, every endpoint, money
+> movement rules, the AI assistant, testing, and troubleshooting — lives in
+> [DOCUMENTATION.md](DOCUMENTATION.md).
+
 ## Money movement endpoints
 
 All mutation endpoints require an `Idempotency-Key` header. Reusing the same
