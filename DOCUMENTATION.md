@@ -882,8 +882,22 @@ Response `201`:
   "account_number": "SB100001",
   "balance": "975.00",
   "transactions": [
-    { "reference_number": "TRF-ABC123...-OUT", "transaction_type": "TRANSFER_OUT", "...": "..." },
-    { "reference_number": "TRF-ABC123...-IN",  "transaction_type": "TRANSFER_IN",  "...": "..." }
+    {
+      "reference_number": "TRF-ABC123DEF4567890-OUT",
+      "transaction_type": "TRANSFER_OUT",
+      "amount": "25.00",
+      "description": "Rent",
+      "transaction_status": "SUCCESS",
+      "occurred_at": "2026-12-04T10:00:00Z"
+    },
+    {
+      "reference_number": "TRF-ABC123DEF4567890-IN",
+      "transaction_type": "TRANSFER_IN",
+      "amount": "25.00",
+      "description": "Rent",
+      "transaction_status": "SUCCESS",
+      "occurred_at": "2026-12-04T10:00:00Z"
+    }
   ],
   "destination_account_number": "SB100002",
   "destination_balance": "525.00"
